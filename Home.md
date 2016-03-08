@@ -16,9 +16,17 @@ List of available parameters and the purpose.
 * **spellcheck** -- Setting to true help in searching similar terms.
 
 ## Score:
+` q=keywords:(word1 OR word2 OR word3 OR ...) `  
 Solr gives a higher score to documents that match more keywords so they will be the first 
 results. The assigned score can be shown in result by appending `fl=*,score` to the query. 
+The ( ) causes the search to be insensitive to the order of the words. 
 
+# Schema 
+The default search field can be defined in the schema:
+~~~xml
+<defaultSearchField>keywords</defaultSearchField> 
+~~~
+it avoids the emphasis  
 # Solr Stemming
 
 **How to enable stemming for a field?**  
